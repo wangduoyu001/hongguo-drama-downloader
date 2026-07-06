@@ -1,0 +1,16 @@
+# 下载产出（真实视频，不入库）
+output/
+downloads/
+*.mp4
+*.part
+*.part-Frag*
+*.ytdl
+
+# 临时调试文件
+play.html
+resp.txt
+resp2.txt
+search.html
+samples/
+__pycache__/
+*.pyc
