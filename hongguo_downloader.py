@@ -347,10 +347,10 @@ def main():
             html = fetch(play_url, cookie=args.cookie)
         except HTTPError as e:
             if e.code == 404:
-                print(f"  [第{n}集] 404 -> 已到剧终。")
+                print(f"  [第{n}集] HTTP 404，页面不存在或地址失效，停止。")
             elif e.code in (403, 502):
                 print(f"  [第{n}集] HTTP {e.code} -> 疑似数据中心 IP 被 CDN 拦截，"
-                      f"请改用家庭宽带电脑运行；或尝试 --cookie。停止。")
+                      f"可能存在访问限制，请核实站点和权限。停止。")
             else:
                 print(f"  [第{n}集] HTTP {e.code}，停止。")
             break
@@ -360,7 +360,7 @@ def main():
 
         m3u8, name = extract_m3u8(html)
         if not m3u8:
-            print(f"  [第{n}集] 播放页正常但无播放地址 -> 已到剧终。")
+            print(f"  [第{n}集] 未找到播放地址，可能页面变更、访问受限或已到剧终。停止，请核实页面。")
             break
 
         if drama_name is None:
@@ -394,8 +394,7 @@ def main():
 
     print(f"\n完成：成功 {ok} 集，失败 {fail} 集。")
     if fail:
-        print("提示：若大量失败，多为 CDN 屏蔽 IP 或需登录态。用浏览器登录后导出 Cookie "
-              "传入 --cookie；或调大 --delay；或换家庭宽带网络运行。")
+        print("提示：请检查站点可用性及访问权限，遇访问限制请停止请求。")
 
 
 if __name__ == "__main__":
